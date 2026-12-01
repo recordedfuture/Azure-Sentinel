@@ -145,7 +145,7 @@
                                             {
                                                 "type": "Markdown",
                                                 "parameters": {
-                                                    "content": "## Recorded Future API\n\nEnter your Recorded Future API token. Leave the API base URL as is unless Recorded Future support tells you otherwise."
+                                                    "content": "## Recorded Future API\n\nEnter your Recorded Future API token."
                                                 }
                                             },
                                             {
@@ -168,11 +168,9 @@
                                                     "type": "text",
                                                     "name": "apiBaseUrl",
                                                     "defaultValue": "https://api.recordedfuture.com/gw/azure",
-                                                    "description": "Leave as is unless Recorded Future support tells you otherwise.",
+                                                    "description": "Should typically not be changed.",
                                                     "validations": {
-                                                        "required": true,
-                                                        "regex": "^https://[^\\s/]+(/[^\\s]*[^/\\s])?$",
-                                                        "validationMessage": "Enter an https URL without a trailing slash, e.g. https://api.recordedfuture.com/gw/azure"
+                                                        "required": true
                                                     }
                                                 }
                                             },
