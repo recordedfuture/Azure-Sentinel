@@ -875,7 +875,7 @@
                                   {
                                     "type": "Markdown",
                                     "parameters": {
-                                      "content": "## Recorded Future API\n\nEnter your Recorded Future API token."
+                                      "content": "## Recorded Future API\n\nEnter your Recorded Future API token. Leave the API base URL as is unless Recorded Future support tells you otherwise."
                                     }
                                   },
                                   {
@@ -887,6 +887,22 @@
                                       "name": "apiKey",
                                       "validations": {
                                         "required": true
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "type": "Textbox",
+                                    "parameters": {
+                                      "label": "API base URL",
+                                      "placeholder": "https://api.recordedfuture.com/gw/azure",
+                                      "type": "text",
+                                      "name": "apiBaseUrl",
+                                      "defaultValue": "https://api.recordedfuture.com/gw/azure",
+                                      "description": "Leave as is unless Recorded Future support tells you otherwise.",
+                                      "validations": {
+                                        "required": true,
+                                        "regex": "^https://[^\\s/]+(/[^\\s]*[^/\\s])?$",
+                                        "validationMessage": "Enter an https URL without a trailing slash, e.g. https://api.recordedfuture.com/gw/azure"
                                       }
                                     }
                                   },
@@ -1390,7 +1406,7 @@
                           {
                             "type": "Markdown",
                             "parameters": {
-                              "content": "## Recorded Future API\n\nEnter your Recorded Future API token."
+                              "content": "## Recorded Future API\n\nEnter your Recorded Future API token. Leave the API base URL as is unless Recorded Future support tells you otherwise."
                             }
                           },
                           {
@@ -1402,6 +1418,22 @@
                               "name": "apiKey",
                               "validations": {
                                 "required": true
+                              }
+                            }
+                          },
+                          {
+                            "type": "Textbox",
+                            "parameters": {
+                              "label": "API base URL",
+                              "placeholder": "https://api.recordedfuture.com/gw/azure",
+                              "type": "text",
+                              "name": "apiBaseUrl",
+                              "defaultValue": "https://api.recordedfuture.com/gw/azure",
+                              "description": "Leave as is unless Recorded Future support tells you otherwise.",
+                              "validations": {
+                                "required": true,
+                                "regex": "^https://[^\\s/]+(/[^\\s]*[^/\\s])?$",
+                                "validationMessage": "Enter an https URL without a trailing slash, e.g. https://api.recordedfuture.com/gw/azure"
                               }
                             }
                           },
@@ -1633,6 +1665,11 @@
               "type": "securestring",
               "minLength": 1
             },
+            "apiBaseUrl": {
+              "defaultValue": "apiBaseUrl",
+              "type": "securestring",
+              "minLength": 1
+            },
             "dataTypes": {
               "defaultValue": "dataTypes",
               "type": "array"
@@ -1700,7 +1737,7 @@
                   "ApiKeyName": "X-RFToken"
                 },
                 "request": {
-                  "apiEndpoint": "https://api.recordedfuture.com/gw/azure/playbook-alert/export",
+                  "apiEndpoint": "[[concat(parameters('apiBaseUrl'), '/playbook-alert/export')]",
                   "httpMethod": "GET",
                   "queryWindowInMin": 5,
                   "queryTimeFormat": "yyyy-MM-ddTHH:mm:ssZ",

@@ -29,7 +29,7 @@ One **Recorded Future (via Codeless Connector Framework)** tile (`RecordedFuture
 dialog (`DataConnectorsGrid`/`ContextPane`). Each connection imports exactly one data type (single-select); today the only one is
 **Playbook Alerts**, which replaces the `RecordedFuture-Playbook-Alert-Importer` Logic App.
 - `RecordedFuture_ConnectorDefinition.json`: the tile. The dialog has a required connection name (`friendlyName`), the
-  API token, a required single-select `dataTypes` dropdown (one data type per connection, preselected to `PlaybookAlerts`),
+  API token, the API base URL (`apiBaseUrl`, configurable, defaults to prod `https://api.recordedfuture.com/gw/azure`), a required single-select `dataTypes` dropdown (one data type per connection, preselected to `PlaybookAlerts`),
   and optional multi-select filters for playbook alert categories, priorities and statuses (empty means all).
   The grid has three generic columns, the same for every data type: **Name** (`addOnAttributes.friendlyName`),
   **Data type** (`addOnAttributes.dataType`) and **Filters** (`addOnAttributes.filters`). Connections can only be

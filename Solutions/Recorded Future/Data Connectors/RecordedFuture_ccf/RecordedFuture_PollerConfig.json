@@ -19,7 +19,7 @@
                 "ApiKeyName": "X-RFToken"
             },
             "request": {
-                "apiEndpoint": "https://api.recordedfuture.com/gw/azure/playbook-alert/export",
+                "apiEndpoint": "[[concat(parameters('apiBaseUrl'), '/playbook-alert/export')]",
                 "httpMethod": "GET",
                 "queryWindowInMin": 5,
                 "queryTimeFormat": "yyyy-MM-ddTHH:mm:ssZ",
