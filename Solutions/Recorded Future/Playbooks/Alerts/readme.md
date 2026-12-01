@@ -42,6 +42,12 @@ Retrieves Playbook Alerts and stores them in the **RecordedFuturePlaybookAlerts_
 > **Note:** The `create_incident` parameter is removed. Use Analytics Rules to create incidents from the `RecordedFuturePlaybookAlerts_V2_CL` table. See [Incident Creation](../readme.md#incident-creation) for more information.
 
 
+### Migrating to the Codeless Connector (preview)
+The **Recorded Future (via Codeless Connector Framework)** data connector imports Playbook Alerts without a Logic App, into the same table, every 5 minutes.
+1. **Disable** this Logic App, otherwise alerts are imported twice.
+2. In **Data connectors**, open the connector, select **Add connection**, enter your API token and **Connect**.
+3. Once new alerts arrive, delete the Logic App. Only alerts updated after connecting are imported.
+
 ### Limiting Playbook Alert categories
 If you want to import only specific Playbook Alert categories, you can edit the `Search Playbook Alerts` step within the logic app and specify `Categories`:
 
