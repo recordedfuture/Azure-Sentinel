@@ -43,15 +43,10 @@ Retrieves Playbook Alerts and stores them in the **RecordedFuturePlaybookAlerts_
 
 
 ### Migrating to the Codeless Connector (preview)
-Playbook Alerts can also be imported without a Logic App, using the **Recorded Future (via Codeless Connector Framework)** data connector. It writes to the same `RecordedFuturePlaybookAlerts_V2_CL` table (through its own DCR, installed with the connector), polls every 5 minutes (the Logic App runs hourly), and has optional category, priority and status filters.
-
-To switch:
-1. **Disable** the `RecordedFuture-Playbook-Alert-Importer` Logic App (Logic App > Overview > Disable). If both run, every alert is imported twice.
-2. In Microsoft Sentinel, open **Data connectors** > **Recorded Future (via Codeless Connector Framework)** and select **Add connection**.
-3. Enter a connection name and your API token, select the **Playbook Alerts** data type, optionally pick categories, priorities and statuses (empty imports all), and select **Connect**.
-4. When new alerts arrive in `RecordedFuturePlaybookAlerts_V2_CL`, delete the Logic App.
-
-The connector only imports alerts updated after it was connected. Alerts imported earlier by the Logic App stay in the table.
+The **Recorded Future (via Codeless Connector Framework)** data connector imports Playbook Alerts without a Logic App, into the same table, every 5 minutes.
+1. **Disable** this Logic App, otherwise alerts are imported twice.
+2. In **Data connectors**, open the connector, select **Add connection**, enter your API token and **Connect**.
+3. Once new alerts arrive, delete the Logic App. Only alerts updated after connecting are imported.
 
 ### Limiting Playbook Alert categories
 If you want to import only specific Playbook Alert categories, you can edit the `Search Playbook Alerts` step within the logic app and specify `Categories`:
