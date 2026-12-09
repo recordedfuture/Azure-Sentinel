@@ -23,7 +23,7 @@ the Log Ingestion API (`RecordedFuture-Alert-Importer`, `RecordedFuture-Playbook
 `RecordedFuture-ThreatMap-Importer`, `RecordedFuture-ThreatMapMalware-Importer`,
 `RecordedFuture-Sandbox_StorageAccount`, `RecordedFuture-Sandbox_Outlook_Attachment`).
 
-### `RecordedFuture_ccf/` (preview)
+### `RecordedFuture_ccf/`
 Codeless Connector Framework (CCF) connector: the **Recorded Future (via Codeless Connector Framework)** tile.
 Each connection imports one data type; today only **Playbook Alerts** (replaces the `RecordedFuture-Playbook-Alert-Importer` Logic App).
 

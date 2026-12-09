@@ -774,7 +774,7 @@
                     }
                   ],
                   "availability": {
-                    "isPreview": true,
+                    "isPreview": false,
                     "status": 1
                   },
                   "permissions": {
@@ -1303,7 +1303,7 @@
             }
           ],
           "availability": {
-            "isPreview": true,
+            "isPreview": false,
             "status": 1
           },
           "permissions": {
