@@ -1,5 +1,6 @@
 [
     {
+        "_comment": "Keep in sync with the dataConnectors (RestApiPoller) resource in azuredeploy_RecordedFuture_ccf.json. See ../README.md.",
         "name": "[[concat(parameters('innerWorkspace'),'/Microsoft.SecurityInsights/', 'RecordedFuturePBA', uniqueString(parameters('friendlyName')))]",
         "apiVersion": "2022-12-01-preview",
         "type": "Microsoft.SecurityInsights/dataConnectors",

@@ -2,6 +2,7 @@
     "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
     "contentVersion": "1.0.0.0",
     "metadata": {
+        "_comment": "Keep in sync: the dataConnectorDefinitions, dataConnectors, dataCollectionRules and tables resources with RecordedFuture_ConnectorDefinition.json, RecordedFuture_PollerConfig.json, RecordedFuture_DCR.json and table_RecordedFuturePlaybookAlerts_V2_CL.json (packaged for Content Hub); the RecordedFuturePlaybookAlerts_V2_CL stream, transformKql and table schema also with ../RecordedFuture_LogIngestion/azuredeploy.json. See ../README.md.",
         "description": "For manual testing only: deploys the Recorded Future CCF connector definition, the Playbook Alerts table and DCR, and an active Playbook Alerts RestApiPoller directly (no Content Hub). Deploy into the resource group that contains the workspace and an existing DCE (default recorded-future-dce). Set apiBaseUrl to test against a non-production BFI."
     },
     "parameters": {

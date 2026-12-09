@@ -1,4 +1,5 @@
 {
+    "_comment": "Keep in sync with the tables resource in azuredeploy_RecordedFuture_ccf.json and the RecordedFuturePlaybookAlerts_V2_CL table in ../RecordedFuture_LogIngestion/azuredeploy.json (an install re-PUTs the table). See ../README.md.",
     "name": "RecordedFuturePlaybookAlerts_V2_CL",
     "type": "Microsoft.OperationalInsights/workspaces/tables",
     "apiVersion": "2022-10-01",

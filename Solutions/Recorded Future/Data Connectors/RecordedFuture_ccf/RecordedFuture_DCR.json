@@ -1,4 +1,5 @@
 {
+    "_comment": "Keep in sync with the dataCollectionRules resource in azuredeploy_RecordedFuture_ccf.json; the Custom-RecordedFuturePlaybookAlerts_V2_CL stream declaration and transformKql also with the playbook alerts DCR in ../RecordedFuture_LogIngestion/azuredeploy.json. See ../README.md.",
     "name": "RecordedFutureCCFDCR",
     "apiVersion": "2024-03-11",
     "type": "Microsoft.Insights/dataCollectionRules",

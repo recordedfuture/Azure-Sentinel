@@ -1,4 +1,5 @@
 {
+    "_comment": "Keep in sync with the dataConnectorDefinitions resource in azuredeploy_RecordedFuture_ccf.json. See ../README.md.",
     "name": "RecordedFutureCCF",
     "apiVersion": "2022-09-01-preview",
     "type": "Microsoft.SecurityInsights/dataConnectorDefinitions",
