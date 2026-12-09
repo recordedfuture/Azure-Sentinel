@@ -70,6 +70,13 @@ Deploys the shared Data Collection Endpoint (DCE), Data Collection Rules (DCRs),
 <a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_LogIngestion%2Fazuredeploy.json" target="_blank">![Deploy to Azure](https://aka.ms/deploytoazurebutton)</a>
 <a href="https://portal.azure.us/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_LogIngestion%2Fazuredeploy.json" target="_blank">![Deploy to Azure Gov](https://aka.ms/deploytoazuregovernbutton)</a>
 
+### Import Playbook Alerts via the Codeless Connector Framework
+Alternative to the `RecordedFuture-Playbook-Alert-Importer` playbook. **Disable the RecordedFuture-Playbook-Alert-Importer Logic App first**, otherwise alerts are imported twice. Requires the **Microsoft Sentinel Contributor** role on the workspace.
+- **Content Hub:** open Data connectors > **Recorded Future (via Codeless Connector Framework)** > **Add connection**, then enter the API token and optional filters.
+- **Standalone:** deploy the connector without Content Hub (requires the Data Connectors infrastructure above for the DCE):
+
+<a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_ccf%2Fazuredeploy_RecordedFuture_ccf.json" target="_blank">![Deploy to Azure](https://aka.ms/deploytoazurebutton)</a>
+
 ### Connectors
 The Recorded Future solution uses the following connectors:
 - **/recordedfuturev2** - <a href="https://learn.microsoft.com/en-us/connectors/recordedfuturev2/" target="_blank">Microsoft power platform connector</a>.
