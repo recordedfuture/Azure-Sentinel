@@ -1,38 +1,40 @@
 # Data Connectors
 
-Content Hub = packaged into `../Package/mainTemplate.json` via `../Data/Solution_RecordedFuture.json`.
-Standalone = deployed directly with a "Deploy to Azure" button.
+Two data connector tiles. Each can be installed from Content Hub (packaged into
+`../Package/mainTemplate.json` via `../Data/Solution_RecordedFuture.json`) or deployed
+standalone with a "Deploy to Azure" button.
 
-## `RecordedFuture_LogIngestion/` (tile "Recorded Future - Log Ingestion")
+## `RecordedFuture_LogIngestion/`
 
-| File | Deploys | Used by |
-|---|---|---|
-| `RecordedFuture_ConnectorDefinition.json` | `dataConnectorDefinitions` `RecordedFuture` (kind `Customizable`) | Content Hub |
-| `azuredeploy.json` | `Microsoft.Insights/dataCollectionEndpoints` `recorded-future-dce`; `Microsoft.OperationalInsights/workspaces/tables` `RecordedFuturePlaybookAlerts_V2_CL`, `RecordedFutureClassicAlerts_V2_CL`, `RecordedFutureThreatMap_V2_CL`, `RecordedFutureThreatMapMalware_V2_CL`, `RecordedFutureSandboxResults_V2_CL`; `Microsoft.Insights/dataCollectionRules` `recorded-future-dcr-playbook-alerts`, `-classic-alerts`, `-threatmap`, `-threatmap-malware`, `-sandbox-results` (stream `Custom-<table>` → table `<table>`); `dataConnectorDefinitions` `RecordedFuture` | Standalone (Playbooks readme, tile step 1 via `aka.ms/sentinel-RecordedFutureDataConnector-azuredeploy`, `prerequisitesDeployTemplateFile` of the Log Ingestion playbooks) |
+Tile: **Recorded Future - Log Ingestion**. Infrastructure for the Logic App importers.
 
-## `RecordedFuture_ccf/` (tile "Recorded Future (via Codeless Connector Framework)")
+- `RecordedFuture_ConnectorDefinition.json`: the tile. Content Hub.
+- `azuredeploy.json`: standalone template. Deploys:
+  - the tile
+  - data collection endpoint `recorded-future-dce`
+  - 5 tables: `RecordedFuturePlaybookAlerts_V2_CL`, `RecordedFutureClassicAlerts_V2_CL`,
+    `RecordedFutureThreatMap_V2_CL`, `RecordedFutureThreatMapMalware_V2_CL`, `RecordedFutureSandboxResults_V2_CL`
+  - 5 data collection rules `recorded-future-dcr-*`, one per table
 
-| File | Deploys | Used by |
-|---|---|---|
-| `RecordedFuture_ConnectorDefinition.json` | `dataConnectorDefinitions` `RecordedFutureCCF` (kind `Customizable`) | Content Hub |
-| `RecordedFuture_PollerConfig.json` | `dataConnectors` `RecordedFuturePBA<uniqueString(friendlyName)>` (kind `RestApiPoller`), created per connection | Content Hub |
-| `RecordedFuture_DCR.json` | `dataCollectionRules` `RecordedFutureCCFDCR`, stream `Custom-RecordedFuturePlaybookAlerts_V2_CL` → table `RecordedFuturePlaybookAlerts_V2_CL` | Content Hub |
-| `table_RecordedFuturePlaybookAlerts_V2_CL.json` | `workspaces/tables` `RecordedFuturePlaybookAlerts_V2_CL` | Content Hub |
-| `azuredeploy_RecordedFuture_ccf.json` | table, DCR (on an existing DCE), connector definition and an active poller, as above | Standalone |
+## `RecordedFuture_ccf/`
 
-The packaging tool picks up the CCF poller, DCR and table files from the folder of the
-CCF connector definition listed in `Solution_RecordedFuture.json`.
+Tile: **Recorded Future (via Codeless Connector Framework)**. Polls the BFI
+(`/playbook-alert/export`) every 5 minutes. Content Hub files:
+
+- `RecordedFuture_ConnectorDefinition.json`: the tile.
+- `RecordedFuture_PollerConfig.json`: the poller, created once per connection ("Add connection").
+- `RecordedFuture_DCR.json`: data collection rule `RecordedFutureCCFDCR`, writing to `RecordedFuturePlaybookAlerts_V2_CL`.
+- `table_RecordedFuturePlaybookAlerts_V2_CL.json`: the table.
+
+Standalone:
+
+- `azuredeploy_RecordedFuture_ccf.json`: deploys all of the above in one go, with an active poller.
 
 ## Duplication
 
-Each file has a `_comment` naming its counterparts: top-level, in the first object for arrays,
-and under `metadata` in the two `azuredeploy*.json` templates (ARM rejects unknown root keys).
+Each file has a `_comment` naming its copies (under `metadata` in the `azuredeploy*.json` templates).
 
-| What | Copy 1 | Copy 2 | Keep in sync |
-|---|---|---|---|
-| Log Ingestion tile | `RecordedFuture_LogIngestion/RecordedFuture_ConnectorDefinition.json` | `dataConnectorDefinitions` resource in `RecordedFuture_LogIngestion/azuredeploy.json` | `connectorUiConfig` (queries, text, instruction steps, criteria) |
-| CCF tile | `RecordedFuture_ccf/RecordedFuture_ConnectorDefinition.json` | `dataConnectorDefinitions` in `azuredeploy_RecordedFuture_ccf.json` | whole definition |
-| CCF poller | `RecordedFuture_ccf/RecordedFuture_PollerConfig.json` | `dataConnectors` in `azuredeploy_RecordedFuture_ccf.json` | request, paging, auth, `addOnAttributes` |
-| CCF DCR | `RecordedFuture_ccf/RecordedFuture_DCR.json` | `dataCollectionRules` in `azuredeploy_RecordedFuture_ccf.json` | streams, `transformKql`, outputs |
-| CCF table | `RecordedFuture_ccf/table_RecordedFuturePlaybookAlerts_V2_CL.json` | `tables` in `azuredeploy_RecordedFuture_ccf.json` | schema |
-| `RecordedFuturePlaybookAlerts_V2_CL` stream, `transformKql`, table schema | `RecordedFuture_LogIngestion/azuredeploy.json` (`recorded-future-dcr-playbook-alerts` + table) | `RecordedFuture_ccf/RecordedFuture_DCR.json`, `table_RecordedFuturePlaybookAlerts_V2_CL.json`, `azuredeploy_RecordedFuture_ccf.json` | columns and types; both write to the same table and each install re-PUTs it |
+- The Log Ingestion tile is in both its definition file and `azuredeploy.json`.
+- The CCF tile, poller, DCR and table are in their own files and in `azuredeploy_RecordedFuture_ccf.json`.
+- The `RecordedFuturePlaybookAlerts_V2_CL` table schema and DCR transform are in both folders:
+  both tiles write to the same table, so keep the columns identical.
