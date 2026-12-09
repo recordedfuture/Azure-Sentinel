@@ -1,45 +1,64 @@
 # Data Connectors
 
-## Files
+Two data connector tiles. Each can be installed from Content Hub (packaged into
+`../Package/mainTemplate.json` via `../Data/Solution_RecordedFuture.json`) or deployed
+standalone with a "Deploy to Azure" button.
 
-### `RecordedFuture_ConnectorDefinition.json`
-`Customizable` connector definition for the **Recorded Future - Log Ingestion** tile.
-Listed in `../Data/Solution_RecordedFuture.json` and baked into `../Package/mainTemplate.json`
-by the packaging tool. This is what makes the connector appear in the Sentinel Data Connectors
-gallery after a Content Hub / solution install.
+## `RecordedFuture_LogIngestion/`
 
-### `azuredeploy.json`
-Standalone ARM template that deploys the full infrastructure stack shared by the Log Ingestion
-API playbooks:
-- Data Collection Endpoint (DCE)
-- 5 Data Collection Rules (DCRs)
-- 5 Log Analytics custom tables (`RecordedFuturePlaybookAlerts_V2_CL`, `RecordedFutureClassicAlerts_V2_CL`,
-  `RecordedFutureThreatMap_V2_CL`, `RecordedFutureThreatMapMalware_V2_CL`, `RecordedFutureSandboxResults_V2_CL`)
-- Connector definition tile (see duplication note below)
+Tile: **Recorded Future - Log Ingestion**. Infrastructure for the Logic App importers.
 
-Used by the "Deploy to Azure" button in the [Playbooks README](../Playbooks/readme.md) and in the
-connector's own instruction steps. Deploy this before deploying any of the 6 playbooks that use
-the Log Ingestion API (`RecordedFuture-Alert-Importer`, `RecordedFuture-Playbook-Alert-Importer`,
-`RecordedFuture-ThreatMap-Importer`, `RecordedFuture-ThreatMapMalware-Importer`,
-`RecordedFuture-Sandbox_StorageAccount`, `RecordedFuture-Sandbox_Outlook_Attachment`).
+- `RecordedFuture_ConnectorDefinition.json`: the tile. Content Hub.
+- `azuredeploy.json`: standalone template. Deploys:
+  - the tile
+  - data collection endpoint `recorded-future-dce`
+  - 5 tables: `RecordedFuturePlaybookAlerts_V2_CL`, `RecordedFutureClassicAlerts_V2_CL`,
+    `RecordedFutureThreatMap_V2_CL`, `RecordedFutureThreatMapMalware_V2_CL`, `RecordedFutureSandboxResults_V2_CL`
+  - 5 data collection rules `recorded-future-dcr-*`, one per table
 
-## Known duplication
+  Deploy it before the Log Ingestion playbooks (Alert, Playbook Alert, ThreatMap and
+  ThreatMapMalware importers, and the two Sandbox playbooks). It's linked from the
+  [Playbooks README](../Playbooks/readme.md), the tile's step 1 and the playbooks'
+  `prerequisitesDeployTemplateFile`.
 
-### Connector tile
+## `RecordedFuture_ccf/`
 
-The connector UI tile content exists in two forms due to limitations of the packaging/deployment model:
+Tile: **Recorded Future (via Codeless Connector Framework)**. Polls the BFI
+(`/playbook-alert/export`) every 5 minutes. Content Hub files:
 
-| Content | Packager source | Standalone ARM |
+- `RecordedFuture_ConnectorDefinition.json`: the tile.
+- `RecordedFuture_PollerConfig.json`: the poller, created once per connection ("Add connection")
+  and named `RecordedFuturePBA<hash of the connection name>`.
+- `RecordedFuture_DCR.json`: data collection rule `RecordedFutureCCFDCR`, writing to `RecordedFuturePlaybookAlerts_V2_CL`.
+- `table_RecordedFuturePlaybookAlerts_V2_CL.json`: the table.
+
+Standalone:
+
+- `azuredeploy_RecordedFuture_ccf.json`: deploys all of the above in one go, with an active poller.
+
+The packaging tool finds the poller, DCR and table files through the folder of the CCF
+connector definition listed in `../Data/Solution_RecordedFuture.json`.
+
+## Duplication
+
+The tiles exist both as Content Hub sources and inside the standalone templates. If you
+change one copy, update the other. Each file has a `_comment` naming its copies (under
+`metadata` in the `azuredeploy*.json` templates, since ARM rejects unknown root keys).
+
+| Content | Content Hub source | Standalone ARM |
 |---|---|---|
-| Connector UI tile | `RecordedFuture_ConnectorDefinition.json` | `azuredeploy.json` (`Microsoft.OperationalInsights/workspaces/providers/dataConnectorDefinitions` resource, `kind: Customizable`) |
+| Log Ingestion tile | `RecordedFuture_LogIngestion/RecordedFuture_ConnectorDefinition.json` | `RecordedFuture_LogIngestion/azuredeploy.json` |
+| CCF tile | `RecordedFuture_ccf/RecordedFuture_ConnectorDefinition.json` | `RecordedFuture_ccf/azuredeploy_RecordedFuture_ccf.json` |
+| CCF poller | `RecordedFuture_ccf/RecordedFuture_PollerConfig.json` | `RecordedFuture_ccf/azuredeploy_RecordedFuture_ccf.json` |
+| CCF data collection rule | `RecordedFuture_ccf/RecordedFuture_DCR.json` | `RecordedFuture_ccf/azuredeploy_RecordedFuture_ccf.json` |
+| `RecordedFuturePlaybookAlerts_V2_CL` table | `RecordedFuture_ccf/table_RecordedFuturePlaybookAlerts_V2_CL.json` | `RecordedFuture_ccf/azuredeploy_RecordedFuture_ccf.json` and `RecordedFuture_LogIngestion/azuredeploy.json` |
 
-If you update one (queries, description, instruction steps, connectivity criteria, etc.), update
-its counterpart.
+Both tiles write to `RecordedFuturePlaybookAlerts_V2_CL`, so its columns and the DCR
+transform must stay identical in all three places.
 
 ## Upgrading
 
-`azuredeploy.json` has **no automatic Content Hub "update available" notification** — it's a
-standalone template, not a tracked content item. When it changes (e.g. new DCR/table columns),
-**existing customers must manually redeploy it** (same resource group) to pick up the change.
-Check `metadata.releaseNotes` here and the top-level `ReleaseNotes.md` for what changed.
-
+`azuredeploy.json` and `azuredeploy_RecordedFuture_ccf.json` are standalone templates, so
+Content Hub doesn't notify about updates to them. When they change (e.g. new columns),
+existing customers must redeploy them into the same resource group. See `metadata.releaseNotes`
+in the template and `../ReleaseNotes.md`.

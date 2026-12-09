@@ -2,6 +2,7 @@
     "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
     "contentVersion": "1.0.0.0",
     "metadata": {
+        "_comment": "Keep in sync: the dataConnectorDefinitions resource (connectorUiConfig) with RecordedFuture_ConnectorDefinition.json (packaged for Content Hub); the RecordedFuturePlaybookAlerts_V2_CL stream declaration, transformKql and table schema with ../RecordedFuture_ccf/RecordedFuture_DCR.json, ../RecordedFuture_ccf/table_RecordedFuturePlaybookAlerts_V2_CL.json and ../RecordedFuture_ccf/azuredeploy_RecordedFuture_ccf.json. See ../README.md.",
         "title": "Recorded Future - Data Connectors v2",
         "description": "Deploys shared infrastructure (DCE, DCRs, Log Analytics tables) used by the Recorded Future playbooks to write data to Log Analytics via the Azure Monitor Logs Ingestion API. Covers: Alert Importer, Playbook Alert Importer, ThreatMap Importers, and Sandbox playbooks.",
         "lastUpdateTime": "2026-09-15T00:00:00.000Z",
@@ -800,7 +801,7 @@
                         },
                         {
                             "title": "Step 2 \u2014 Deploy the Recorded Future Custom Connector",
-                            "description": "The custom connector handles authentication towards the Recorded Future API. Deploy it once \u2014 it is shared by the playbooks.\n\n[![Deploy to Azure](https://aka.ms/deploytoazurebutton)](hhttps://aka.ms/sentinel-RecordedFuture2FPlaybooksConnector-azuredeploy)"
+                            "description": "The custom connector handles authentication towards the Recorded Future API. Deploy it once \u2014 it is shared by the playbooks.\n\n[![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://aka.ms/sentinel-RecordedFuture2FPlaybooksConnector-azuredeploy)"
                         },
                         {
                             "title": "Step 3 \u2014 Deploy playbooks",

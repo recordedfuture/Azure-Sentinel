@@ -1,0 +1,71 @@
+{
+    "_comment": "Keep in sync with the tables resource in azuredeploy_RecordedFuture_ccf.json and the RecordedFuturePlaybookAlerts_V2_CL table in ../RecordedFuture_LogIngestion/azuredeploy.json (an install re-PUTs the table). See ../README.md.",
+    "name": "RecordedFuturePlaybookAlerts_V2_CL",
+    "type": "Microsoft.OperationalInsights/workspaces/tables",
+    "apiVersion": "2022-10-01",
+    "properties": {
+        "schema": {
+            "name": "RecordedFuturePlaybookAlerts_V2_CL",
+            "columns": [
+                {
+                    "name": "TimeGenerated",
+                    "type": "datetime"
+                },
+                {
+                    "name": "alert_title",
+                    "type": "string"
+                },
+                {
+                    "name": "id",
+                    "type": "string"
+                },
+                {
+                    "name": "category",
+                    "type": "string"
+                },
+                {
+                    "name": "rule_label",
+                    "type": "string"
+                },
+                {
+                    "name": "status",
+                    "type": "string"
+                },
+                {
+                    "name": "priority",
+                    "type": "string"
+                },
+                {
+                    "name": "created_date",
+                    "type": "datetime"
+                },
+                {
+                    "name": "updated_date",
+                    "type": "datetime"
+                },
+                {
+                    "name": "targets",
+                    "type": "string"
+                },
+                {
+                    "name": "evidence_summary",
+                    "type": "string"
+                },
+                {
+                    "name": "alert_description",
+                    "type": "string"
+                },
+                {
+                    "name": "link",
+                    "type": "string"
+                },
+                {
+                    "name": "owner_organisation_details",
+                    "type": "dynamic"
+                }
+            ]
+        },
+        "retentionInDays": 90,
+        "plan": "Analytics"
+    }
+}
