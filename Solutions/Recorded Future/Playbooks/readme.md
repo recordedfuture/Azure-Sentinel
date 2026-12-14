@@ -75,7 +75,7 @@ Alternative to the `RecordedFuture-Playbook-Alert-Importer` playbook. **Disable 
 - **Content Hub:** open Data connectors > **Recorded Future (via Codeless Connector Framework)** > **Add connection**, then enter the API token and optional filters.
 - **Standalone:** deploy the connector without Content Hub (requires the Data Connectors infrastructure above for the DCE):
 
-<a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_ccf%2Fazuredeploy_RecordedFuture_ccf.json" target="_blank">![Deploy to Azure](https://aka.ms/deploytoazurebutton)</a>
+<a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_ccf%2Fazuredeploy.json" target="_blank">![Deploy to Azure](https://aka.ms/deploytoazurebutton)</a>
 
 ### Connectors
 The Recorded Future solution uses the following connectors:
