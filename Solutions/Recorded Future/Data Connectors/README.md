@@ -16,11 +16,6 @@ Tile: **Recorded Future - Log Ingestion**. Infrastructure for the Logic App impo
     `RecordedFutureThreatMap_V2_CL`, `RecordedFutureThreatMapMalware_V2_CL`, `RecordedFutureSandboxResults_V2_CL`
   - 5 data collection rules `recorded-future-dcr-*`, one per table
 
-  Deploy it before the Log Ingestion playbooks (Alert, Playbook Alert, ThreatMap and
-  ThreatMapMalware importers, and the two Sandbox playbooks). It's linked from the
-  [Playbooks README](../Playbooks/readme.md), the tile's step 1 and the playbooks'
-  `prerequisitesDeployTemplateFile`.
-
 ## `RecordedFuture_ccf/`
 
 Tile: **Recorded Future (via Codeless Connector Framework)**. Polls the BFI
@@ -34,10 +29,8 @@ Tile: **Recorded Future (via Codeless Connector Framework)**. Polls the BFI
 
 Standalone:
 
-- `RecordedFuture_ccf/azuredeploy.json`: deploys all of the above in one go, with an active poller.
-
-The packaging tool finds the poller, DCR and table files through the folder of the CCF
-connector definition listed in `../Data/Solution_RecordedFuture.json`.
+- `azuredeploy.json`: deploys all of the above in one go, with an active poller, plus the data
+  collection endpoint `recorded-future-dce` (shared with Log Ingestion).
 
 ## Duplication
 
@@ -48,6 +41,7 @@ change one copy, update the other. Each file has a `_comment` naming its copies 
 | Content | Content Hub source | Standalone ARM |
 |---|---|---|
 | Log Ingestion tile | `RecordedFuture_LogIngestion/RecordedFuture_ConnectorDefinition.json` | `RecordedFuture_LogIngestion/azuredeploy.json` |
+| Data collection endpoint `recorded-future-dce` | `RecordedFuture_LogIngestion/azuredeploy.json` | `RecordedFuture_ccf/azuredeploy.json` |
 | CCF tile | `RecordedFuture_ccf/RecordedFuture_ConnectorDefinition.json` | `RecordedFuture_ccf/azuredeploy.json` |
 | CCF poller | `RecordedFuture_ccf/RecordedFuture_PollerConfig.json` | `RecordedFuture_ccf/azuredeploy.json` |
 | CCF data collection rule | `RecordedFuture_ccf/RecordedFuture_DCR.json` | `RecordedFuture_ccf/azuredeploy.json` |

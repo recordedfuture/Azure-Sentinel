@@ -64,18 +64,33 @@ or\
 
 </details>
 
+### Recorded Future (via Codeless Connector Framework)
+Data connector for fetching data from Recorded Future.
+
+This replaces data fetching via Logic Apps, and provides cheaper and more reliable data ingestion.
+
+Currently supported data sources:
+
+| Resource        | Destination table                    | Replaces Logic App                        |
+|-----------------|--------------------------------------|-------------------------------------------|
+| Playbook Alerts | `RecordedFuturePlaybookAlerts_V2_CL` | `RecordedFuture-Playbook-Alert-Importer`  |
+
+How to install:
+1. Install the **Recorded Future** solution from Content Hub.
+2. Open Data connectors > **Recorded Future (via Codeless Connector Framework)** > **Add connection** (requires the **Microsoft Sentinel Contributor** role on the workspace).
+3. Enter your API token, choose the data type (e.g. Playbook Alerts) and optional filters.
+4. Click **Connect**. The connector polls every 5 minutes and writes to the corresponding table. Only alerts updated after connecting are imported.
+5. Disable the old Logic App (e.g. `RecordedFuture-Playbook-Alert-Importer`) to avoid duplicate ingestion.
+
+Without Content Hub, deploy the connector with its data collection endpoint, rule and table, plus one connection, directly:
+
+<a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_ccf%2Fazuredeploy.json" target="_blank">![Deploy to Azure](https://aka.ms/deploytoazurebutton)</a>
+
 ### Data Connectors infrastructure
 Deploys the shared Data Collection Endpoint (DCE), Data Collection Rules (DCRs), Log Analytics tables, and connector definition tile used by the Log Ingestion API playbooks (see the [migration callout](#log-ingestion-api-migration-deadline-2026-09-14) above). Deploy this into the same resource group as your Log Analytics Workspace **before** deploying `RecordedFuture-Alert-Importer`, `RecordedFuture-Playbook-Alert-Importer`, `RecordedFuture-ThreatMap-Importer`, `RecordedFuture-ThreatMapMalware-Importer`, `RecordedFuture-Sandbox_StorageAccount`, or `RecordedFuture-Sandbox_Outlook_Attachment`.
 
 <a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_LogIngestion%2Fazuredeploy.json" target="_blank">![Deploy to Azure](https://aka.ms/deploytoazurebutton)</a>
 <a href="https://portal.azure.us/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_LogIngestion%2Fazuredeploy.json" target="_blank">![Deploy to Azure Gov](https://aka.ms/deploytoazuregovernbutton)</a>
-
-### Import Playbook Alerts via the Codeless Connector Framework
-Alternative to the `RecordedFuture-Playbook-Alert-Importer` playbook. **Disable the RecordedFuture-Playbook-Alert-Importer Logic App first**, otherwise alerts are imported twice. Requires the **Microsoft Sentinel Contributor** role on the workspace.
-- **Content Hub:** open Data connectors > **Recorded Future (via Codeless Connector Framework)** > **Add connection**, then enter the API token and optional filters.
-- **Standalone:** deploy the connector without Content Hub (requires the Data Connectors infrastructure above for the DCE):
-
-<a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_ccf%2Fazuredeploy.json" target="_blank">![Deploy to Azure](https://aka.ms/deploytoazurebutton)</a>
 
 ### Connectors
 The Recorded Future solution uses the following connectors:
