@@ -46,9 +46,9 @@ Retrieves Playbook Alerts and stores them in the **RecordedFuturePlaybookAlerts_
 > <br/>See [Recorded Future (via Codeless Connector Framework)](../readme.md#recorded-future-via-codeless-connector-framework) for more information.
 
 ### Limiting Playbook Alert categories
-If you want to import only specific Playbook Alert categories, you can edit the `Search Playbook Alerts` step within the logic app and specify `Categories`:
+If you want to import only specific Playbook Alert categories, you can edit the `Search Playbook Alerts` step within the Logic App and specify `Categories`:
 
-![Playbook Alert categories within logic app](./pba_categories.png)
+![Playbook Alert categories within Logic App](./pba_categories.png)
 
 The currently supported Playbook Alert categories are:
 - `code_repo_leakage`
