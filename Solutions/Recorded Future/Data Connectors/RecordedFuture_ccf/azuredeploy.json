@@ -2,8 +2,8 @@
     "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
     "contentVersion": "1.0.0.0",
     "metadata": {
-        "_comment": "Keep in sync: the dataConnectorDefinitions, dataConnectors, dataCollectionRules and tables resources with RecordedFuture_ConnectorDefinition.json, RecordedFuture_PollerConfig.json, RecordedFuture_DCR.json and table_RecordedFuturePlaybookAlerts_V2_CL.json (packaged for Content Hub); the RecordedFuturePlaybookAlerts_V2_CL stream, transformKql and table schema also with ../RecordedFuture_LogIngestion/azuredeploy.json. The dataCollectionEndpoints resource (recorded-future-dce): the DCE is shared with ../RecordedFuture_LogIngestion/azuredeploy.json; keep it identical there apart from location (parameter here, resourceGroup() there); the DCE must be in the workspace's region. See ../README.md.",
-        "description": "Deploys the Recorded Future CCF connector definition, data collection endpoint (recorded-future-dce, created if missing), Playbook Alerts table and DCR, and one active Playbook Alerts connection, without Content Hub. Deploy into the resource group that contains the workspace."
+        "_comment": "Keep in sync: the dataConnectorDefinitions, dataCollectionRules and tables resources with RecordedFuture_ConnectorDefinition.json, RecordedFuture_DCR.json and table_RecordedFuturePlaybookAlerts_V2_CL.json (packaged for Content Hub); the DataConnector-RecordedFutureCCF metadata and the RecordedFutureCCFConnections contentTemplates (ResourcesDataConnector, used by Add connection) are copied verbatim from ../../Package/mainTemplate.json, so the poller inside it duplicates RecordedFuture_PollerConfig.json; after changing the poller, rebuild the package and copy both resources (and their variables) back here, replacing the workspace-location parameter with location; the RecordedFuturePlaybookAlerts_V2_CL stream, transformKql and table schema also with ../RecordedFuture_LogIngestion/azuredeploy.json. The dataCollectionEndpoints resource (recorded-future-dce): the DCE is shared with ../RecordedFuture_LogIngestion/azuredeploy.json; keep it identical there apart from location (parameter here, resourceGroup() there); the DCE must be in the workspace's region. See ../README.md.",
+        "description": "Deploys the Recorded Future CCF connector definition, its connection template (used by Add connection), data collection endpoint (recorded-future-dce, created if missing), Playbook Alerts table and DCR, without Content Hub. No connection is created: open the tile and use Add connection afterwards. Deploy into the resource group that contains the workspace."
     },
     "parameters": {
         "workspace": {
@@ -25,50 +25,20 @@
             "metadata": {
                 "description": "Data collection endpoint the DCR uses. Created if missing; shared with the Log Ingestion template (recorded-future-dce)."
             }
-        },
-        "friendlyName": {
-            "type": "string",
-            "defaultValue": "Playbook Alerts",
-            "metadata": {
-                "description": "Connection name. Re-deploying with the same name replaces that connection."
-            }
-        },
-        "apiKey": {
-            "type": "securestring",
-            "metadata": {
-                "description": "Recorded Future API token."
-            }
-        },
-        "apiBaseUrl": {
-            "type": "string",
-            "defaultValue": "https://api.recordedfuture.com/gw/azure",
-            "metadata": {
-                "description": "Recorded Future API base URL, without a trailing slash. Override to point at a test BFI."
-            }
-        },
-        "categories": {
-            "type": "array",
-            "defaultValue": [],
-            "metadata": {
-                "description": "Optional playbook alert categories. Empty imports all."
-            }
-        },
-        "priorities": {
-            "type": "array",
-            "defaultValue": [],
-            "metadata": {
-                "description": "Optional priorities. Empty imports all."
-            }
-        },
-        "statuses": {
-            "type": "array",
-            "defaultValue": [],
-            "metadata": {
-                "description": "Optional statuses. Empty imports all."
-            }
         }
     },
-    "variables": {},
+    "variables": {
+        "email": "support@recordedfuture.com",
+        "_email": "[variables('email')]",
+        "_solutionName": "Recorded Future",
+        "_solutionVersion": "3.2.24",
+        "solutionId": "recordedfuture1605638642586.recorded_future_sentinel_solution",
+        "_solutionId": "[variables('solutionId')]",
+        "dataConnectorCCPVersion": "3.2.24",
+        "_dataConnectorContentIdConnectorDefinition2": "RecordedFutureCCF",
+        "_dataConnectorContentIdConnections2": "RecordedFutureCCFConnections",
+        "dataConnectorTemplateNameConnections2": "[concat(parameters('workspace'),'-dc-',uniquestring(variables('_dataConnectorContentIdConnections2')))]"
+    },
     "resources": [
         {
             "type": "Microsoft.Insights/dataCollectionEndpoints",
@@ -548,66 +518,214 @@
             }
         },
         {
-            "name": "[concat(parameters('workspace'), '/Microsoft.SecurityInsights/RecordedFuturePBA', uniqueString(parameters('friendlyName')))]",
-            "apiVersion": "2023-02-01-preview",
-            "type": "Microsoft.OperationalInsights/workspaces/providers/dataConnectors",
-            "location": "[parameters('location')]",
-            "kind": "RestApiPoller",
+            "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/',concat('DataConnector-', variables('_dataConnectorContentIdConnectorDefinition2')))]",
+            "apiVersion": "2022-01-01-preview",
+            "type": "Microsoft.OperationalInsights/workspaces/providers/metadata",
             "properties": {
-                "connectorDefinitionName": "RecordedFutureCCF",
-                "dataType": "RecordedFuturePlaybookAlerts_V2_CL",
-                "dcrConfig": {
-                    "streamName": "Custom-RecordedFuturePlaybookAlerts_V2_CL",
-                    "dataCollectionEndpoint": "[reference(resourceId('Microsoft.Insights/dataCollectionEndpoints', parameters('dataCollectionEndpointName')), '2024-03-11').logsIngestion.endpoint]",
-                    "dataCollectionRuleImmutableId": "[reference(resourceId('Microsoft.Insights/dataCollectionRules', 'RecordedFutureCCFDCR'), '2024-03-11').immutableId]"
+                "parentId": "[extensionResourceId(resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspace')), 'Microsoft.SecurityInsights/dataConnectorDefinitions', variables('_dataConnectorContentIdConnectorDefinition2'))]",
+                "contentId": "[variables('_dataConnectorContentIdConnectorDefinition2')]",
+                "kind": "DataConnector",
+                "version": "[variables('dataConnectorCCPVersion')]",
+                "source": {
+                    "sourceId": "[variables('_solutionId')]",
+                    "name": "[variables('_solutionName')]",
+                    "kind": "Solution"
                 },
-                "auth": {
-                    "type": "APIKey",
-                    "ApiKey": "[parameters('apiKey')]",
-                    "ApiKeyName": "X-RFToken"
+                "author": {
+                    "name": "Recorded Future Premier Integrations",
+                    "email": "[variables('_email')]"
                 },
-                "request": {
-                    "apiEndpoint": "[concat(parameters('apiBaseUrl'), '/playbook-alert/export')]",
-                    "httpMethod": "GET",
-                    "queryWindowInMin": 5,
-                    "queryTimeFormat": "yyyy-MM-ddTHH:mm:ssZ",
-                    "startTimeAttributeName": "updated_from",
-                    "endTimeAttributeName": "updated_until",
-                    "rateLimitQPS": 5,
-                    "retryCount": 3,
-                    "timeoutInSeconds": 120,
-                    "headers": {
-                        "Accept": "application/json",
-                        "User-Agent": "RecordedFuture-Sentinel-CCF"
-                    },
-                    "queryParameters": {
-                        "limit": 25,
-                        "categories": "[join(parameters('categories'), ',')]",
-                        "priorities": "[join(parameters('priorities'), ',')]",
-                        "statuses": "[join(parameters('statuses'), ',')]"
-                    }
+                "support": {
+                    "name": "Recorded Future Support Team",
+                    "email": "support@recordedfuture.com",
+                    "tier": "Partner",
+                    "link": "http://support.recordedfuture.com/"
                 },
-                "response": {
-                    "eventsJsonPaths": [
-                        "$.data"
-                    ],
-                    "format": "json"
-                },
-                "paging": {
-                    "pagingType": "NextPageToken",
-                    "nextPageTokenJsonPath": "$.next",
-                    "nextPageParaName": "next",
-                    "pagingInfoPlacement": "QueryString"
-                },
-                "addOnAttributes": {
-                    "friendlyName": "[parameters('friendlyName')]",
-                    "dataType": "Playbook Alerts",
-                    "filters": "[concat('Categories: ', if(empty(parameters('categories')), 'All', join(parameters('categories'), ',')), '; Priorities: ', if(empty(parameters('priorities')), 'All', join(parameters('priorities'), ',')), '; Statuses: ', if(empty(parameters('statuses')), 'All', join(parameters('statuses'), ',')))]"
+                "dependencies": {
+                    "criteria": [
+                        {
+                            "version": "[variables('dataConnectorCCPVersion')]",
+                            "contentId": "[variables('_dataConnectorContentIdConnections2')]",
+                            "kind": "ResourcesDataConnector"
+                        }
+                    ]
                 }
             },
             "dependsOn": [
-                "[extensionResourceId(resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspace')), 'Microsoft.SecurityInsights/dataConnectorDefinitions', 'RecordedFutureCCF')]",
-                "[resourceId('Microsoft.Insights/dataCollectionRules', 'RecordedFutureCCFDCR')]"
+                "[extensionResourceId(resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspace')), 'Microsoft.SecurityInsights/dataConnectorDefinitions', variables('_dataConnectorContentIdConnectorDefinition2'))]"
+            ]
+        },
+        {
+            "type": "Microsoft.OperationalInsights/workspaces/providers/contentTemplates",
+            "apiVersion": "2023-04-01-preview",
+            "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/', variables('dataConnectorTemplateNameConnections2'), variables('dataConnectorCCPVersion'))]",
+            "location": "[parameters('location')]",
+            "properties": {
+                "contentId": "[variables('_dataConnectorContentIdConnections2')]",
+                "displayName": "Recorded Future (via Codeless Connector Framework)",
+                "contentKind": "ResourcesDataConnector",
+                "mainTemplate": {
+                    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+                    "contentVersion": "[variables('dataConnectorCCPVersion')]",
+                    "parameters": {
+                        "guidValue": {
+                            "defaultValue": "[[newGuid()]",
+                            "type": "securestring"
+                        },
+                        "innerWorkspace": {
+                            "defaultValue": "[parameters('workspace')]",
+                            "type": "securestring"
+                        },
+                        "connectorDefinitionName": {
+                            "defaultValue": "Recorded Future (via Codeless Connector Framework)",
+                            "type": "securestring",
+                            "minLength": 1
+                        },
+                        "workspace": {
+                            "defaultValue": "[parameters('workspace')]",
+                            "type": "securestring"
+                        },
+                        "dcrConfig": {
+                            "defaultValue": {
+                                "dataCollectionEndpoint": "data collection Endpoint",
+                                "dataCollectionRuleImmutableId": "data collection rule immutableId"
+                            },
+                            "type": "object"
+                        },
+                        "friendlyName": {
+                            "defaultValue": "friendlyName",
+                            "type": "securestring",
+                            "minLength": 1
+                        },
+                        "apiKey": {
+                            "defaultValue": "apiKey",
+                            "type": "securestring",
+                            "minLength": 1
+                        },
+                        "apiBaseUrl": {
+                            "defaultValue": "apiBaseUrl",
+                            "type": "securestring",
+                            "minLength": 1
+                        },
+                        "dataTypes": {
+                            "defaultValue": "dataTypes",
+                            "type": "array"
+                        },
+                        "categories": {
+                            "defaultValue": [],
+                            "type": "array"
+                        },
+                        "priorities": {
+                            "defaultValue": [],
+                            "type": "array"
+                        },
+                        "statuses": {
+                            "defaultValue": [],
+                            "type": "array"
+                        }
+                    },
+                    "variables": {
+                        "_dataConnectorContentIdConnections2": "[variables('_dataConnectorContentIdConnections2')]"
+                    },
+                    "resources": [
+                        {
+                            "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/',concat('DataConnector-', variables('_dataConnectorContentIdConnections2')))]",
+                            "apiVersion": "2022-01-01-preview",
+                            "type": "Microsoft.OperationalInsights/workspaces/providers/metadata",
+                            "properties": {
+                                "parentId": "[extensionResourceId(resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspace')), 'Microsoft.SecurityInsights/dataConnectors', variables('_dataConnectorContentIdConnections2'))]",
+                                "contentId": "[variables('_dataConnectorContentIdConnections2')]",
+                                "kind": "ResourcesDataConnector",
+                                "version": "[variables('dataConnectorCCPVersion')]",
+                                "source": {
+                                    "sourceId": "[variables('_solutionId')]",
+                                    "name": "[variables('_solutionName')]",
+                                    "kind": "Solution"
+                                },
+                                "author": {
+                                    "name": "Recorded Future Premier Integrations",
+                                    "email": "[variables('_email')]"
+                                },
+                                "support": {
+                                    "name": "Recorded Future Support Team",
+                                    "email": "support@recordedfuture.com",
+                                    "tier": "Partner",
+                                    "link": "http://support.recordedfuture.com/"
+                                }
+                            }
+                        },
+                        {
+                            "name": "[[concat(parameters('innerWorkspace'),'/Microsoft.SecurityInsights/', 'RecordedFuturePBA', uniqueString(parameters('friendlyName')))]",
+                            "apiVersion": "2023-02-01-preview",
+                            "type": "Microsoft.OperationalInsights/workspaces/providers/dataConnectors",
+                            "location": "[parameters('location')]",
+                            "kind": "RestApiPoller",
+                            "properties": {
+                                "connectorDefinitionName": "RecordedFutureCCF",
+                                "dataType": "RecordedFuturePlaybookAlerts_V2_CL",
+                                "dcrConfig": {
+                                    "streamName": "Custom-RecordedFuturePlaybookAlerts_V2_CL",
+                                    "dataCollectionEndpoint": "[[parameters('dcrConfig').dataCollectionEndpoint]",
+                                    "dataCollectionRuleImmutableId": "[[parameters('dcrConfig').dataCollectionRuleImmutableId]"
+                                },
+                                "auth": {
+                                    "type": "APIKey",
+                                    "ApiKey": "[[parameters('apiKey')]",
+                                    "ApiKeyName": "X-RFToken"
+                                },
+                                "request": {
+                                    "apiEndpoint": "[[concat(parameters('apiBaseUrl'), '/playbook-alert/export')]",
+                                    "httpMethod": "GET",
+                                    "queryWindowInMin": 5,
+                                    "queryTimeFormat": "yyyy-MM-ddTHH:mm:ssZ",
+                                    "startTimeAttributeName": "updated_from",
+                                    "endTimeAttributeName": "updated_until",
+                                    "rateLimitQPS": 5,
+                                    "retryCount": 3,
+                                    "timeoutInSeconds": 120,
+                                    "headers": {
+                                        "Accept": "application/json",
+                                        "User-Agent": "RecordedFuture-Sentinel-CCF"
+                                    },
+                                    "queryParameters": {
+                                        "limit": 25,
+                                        "categories": "[[join(parameters('categories'), ',')]",
+                                        "priorities": "[[join(parameters('priorities'), ',')]",
+                                        "statuses": "[[join(parameters('statuses'), ',')]"
+                                    }
+                                },
+                                "response": {
+                                    "eventsJsonPaths": [
+                                        "$.data"
+                                    ],
+                                    "format": "json"
+                                },
+                                "paging": {
+                                    "pagingType": "NextPageToken",
+                                    "nextPageTokenJsonPath": "$.next",
+                                    "nextPageParaName": "next",
+                                    "pagingInfoPlacement": "QueryString"
+                                },
+                                "addOnAttributes": {
+                                    "friendlyName": "[[parameters('friendlyName')]",
+                                    "dataType": "Playbook Alerts",
+                                    "filters": "[[concat('Categories: ', if(empty(parameters('categories')), 'All', join(parameters('categories'), ',')), '; Priorities: ', if(empty(parameters('priorities')), 'All', join(parameters('priorities'), ',')), '; Statuses: ', if(empty(parameters('statuses')), 'All', join(parameters('statuses'), ',')))]"
+                                }
+                            },
+                            "condition": "[[contains(parameters('dataTypes'), 'PlaybookAlerts')]"
+                        }
+                    ]
+                },
+                "packageKind": "Solution",
+                "packageVersion": "[variables('_solutionVersion')]",
+                "packageName": "[variables('_solutionName')]",
+                "contentProductId": "[concat(take(variables('_solutionId'), 50),'-','rdc','-', uniqueString(concat(variables('_solutionId'),'-','ResourcesDataConnector','-',variables('_dataConnectorContentIdConnections2'),'-', variables('dataConnectorCCPVersion'))))]",
+                "packageId": "[variables('_solutionId')]",
+                "contentSchemaVersion": "3.0.0",
+                "version": "[variables('dataConnectorCCPVersion')]"
+            },
+            "dependsOn": [
+                "[extensionResourceId(resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspace')), 'Microsoft.SecurityInsights/dataConnectorDefinitions', variables('_dataConnectorContentIdConnectorDefinition2'))]"
             ]
         }
     ]

@@ -148,7 +148,7 @@ How to install:
 4. Click **Connect**. The connector polls every 5 minutes and writes to the corresponding table. Only alerts updated after connecting are imported.
 5. Disable the old Logic App (e.g. `RecordedFuture-Playbook-Alert-Importer`) to avoid duplicate ingestion.
 
-Without Content Hub, deploy the connector with its data collection endpoint, rule and table, plus one connection, directly:
+Without Content Hub, deploy the connector, its data collection endpoint, rule and table directly, then continue from step 2:
 
 <a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_ccf%2Fazuredeploy.json" target="_blank">![Deploy to Azure](https://aka.ms/deploytoazurebutton)</a>
 <a href="https://portal.azure.us/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_ccf%2Fazuredeploy.json" target="_blank">![Deploy to Azure Gov](https://aka.ms/deploytoazuregovernbutton)</a>

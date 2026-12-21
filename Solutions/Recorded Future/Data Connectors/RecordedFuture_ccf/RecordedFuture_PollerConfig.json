@@ -1,6 +1,6 @@
 [
     {
-        "_comment": "Keep in sync with the dataConnectors (RestApiPoller) resource in azuredeploy.json. See ../README.md.",
+        "_comment": "Duplicated in azuredeploy.json via the RecordedFutureCCFConnections connection template, copied from the generated ../../Package/mainTemplate.json; after changing this file, rebuild the package and copy that template back into azuredeploy.json. See ../README.md.",
         "name": "[[concat(parameters('innerWorkspace'),'/Microsoft.SecurityInsights/', 'RecordedFuturePBA', uniqueString(parameters('friendlyName')))]",
         "apiVersion": "2022-12-01-preview",
         "type": "Microsoft.SecurityInsights/dataConnectors",

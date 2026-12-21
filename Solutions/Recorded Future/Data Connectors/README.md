@@ -29,8 +29,10 @@ Tile: **Recorded Future (via Codeless Connector Framework)**. Polls the BFI
 
 Standalone:
 
-- `azuredeploy.json`: deploys all of the above in one go, with an active poller, plus the data
-  collection endpoint `recorded-future-dce` (shared with Log Ingestion).
+- `azuredeploy.json`: deploys the tile, DCR and table, the connection template
+  `RecordedFutureCCFConnections` that **Add connection** needs (copied from the generated
+  `Package/mainTemplate.json`), plus the data collection endpoint `recorded-future-dce` (shared
+  with Log Ingestion). It creates no poller; add connections from the tile afterwards.
 
 ## Duplication
 
@@ -43,7 +45,7 @@ change one copy, update the other. Each file has a `_comment` naming its copies 
 | Log Ingestion tile | `RecordedFuture_LogIngestion/RecordedFuture_ConnectorDefinition.json` | `RecordedFuture_LogIngestion/azuredeploy.json` |
 | Data collection endpoint `recorded-future-dce` | `RecordedFuture_LogIngestion/azuredeploy.json` | `RecordedFuture_ccf/azuredeploy.json` |
 | CCF tile | `RecordedFuture_ccf/RecordedFuture_ConnectorDefinition.json` | `RecordedFuture_ccf/azuredeploy.json` |
-| CCF poller | `RecordedFuture_ccf/RecordedFuture_PollerConfig.json` | `RecordedFuture_ccf/azuredeploy.json` |
+| CCF poller | `RecordedFuture_ccf/RecordedFuture_PollerConfig.json` | `RecordedFuture_ccf/azuredeploy.json`, via the `RecordedFutureCCFConnections` connection template copied from `Package/mainTemplate.json` |
 | CCF data collection rule | `RecordedFuture_ccf/RecordedFuture_DCR.json` | `RecordedFuture_ccf/azuredeploy.json` |
 | `RecordedFuturePlaybookAlerts_V2_CL` table | `RecordedFuture_ccf/table_RecordedFuturePlaybookAlerts_V2_CL.json` | `RecordedFuture_ccf/azuredeploy.json` and `RecordedFuture_LogIngestion/azuredeploy.json` |
 
