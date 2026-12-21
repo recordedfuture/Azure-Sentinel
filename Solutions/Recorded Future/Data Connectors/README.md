@@ -29,10 +29,9 @@ Tile: **Recorded Future (via Codeless Connector Framework)**. Polls the BFI
 
 Standalone:
 
-- `azuredeploy.json`: deploys the tile, DCR and table, the connection template
-  `RecordedFutureCCFConnections` that **Add connection** needs (copied from the generated
-  `Package/mainTemplate.json`), plus the data collection endpoint `recorded-future-dce` (shared
-  with Log Ingestion). It creates no poller; add connections from the tile afterwards.
+- `azuredeploy.json`: standalone template with the tile, DCR, table, data collection endpoint
+  `recorded-future-dce` and the content templates **Add connection** needs (copied from
+  `../Package/mainTemplate.json`). Add connections from the tile afterwards.
 
 ## Duplication
 
@@ -50,15 +49,12 @@ change one copy, update the other. Each file has a `_comment` naming its copies 
 | `RecordedFuturePlaybookAlerts_V2_CL` table | `RecordedFuture_ccf/table_RecordedFuturePlaybookAlerts_V2_CL.json` | `RecordedFuture_ccf/azuredeploy.json` and `RecordedFuture_LogIngestion/azuredeploy.json` |
 | Tile metadata and the `RecordedFutureCCF` and `RecordedFutureCCFConnections` content templates | `Package/mainTemplate.json` (generated) | `RecordedFuture_ccf/azuredeploy.json` |
 
-Never edit these copies by hand: after rebuilding the package, copy them again from
-`Package/mainTemplate.json` (only `location` and `dependsOn` differ).
-
 Both tiles write to `RecordedFuturePlaybookAlerts_V2_CL`, so its columns and the DCR
 transform must stay identical in all three places.
 
 ## Upgrading
 
-`azuredeploy.json` and `RecordedFuture_ccf/azuredeploy.json` are standalone templates, so
+`RecordedFuture_LogIngestion/azuredeploy.json` and `RecordedFuture_ccf/azuredeploy.json` are standalone templates, so
 Content Hub doesn't notify about updates to them. When they change (e.g. new columns),
 existing customers must redeploy them into the same resource group. See `metadata.releaseNotes`
 in the template and `../ReleaseNotes.md`.
