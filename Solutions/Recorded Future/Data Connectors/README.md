@@ -43,11 +43,15 @@ change one copy, update the other. Each file has a `_comment` naming its copies 
 | Content | Content Hub source | Standalone ARM |
 |---|---|---|
 | Log Ingestion tile | `RecordedFuture_LogIngestion/RecordedFuture_ConnectorDefinition.json` | `RecordedFuture_LogIngestion/azuredeploy.json` |
-| Data collection endpoint `recorded-future-dce` | `RecordedFuture_LogIngestion/azuredeploy.json` | `RecordedFuture_ccf/azuredeploy.json` |
+| Data collection endpoint `recorded-future-dce` | — | `RecordedFuture_LogIngestion/azuredeploy.json` and `RecordedFuture_ccf/azuredeploy.json` |
 | CCF tile | `RecordedFuture_ccf/RecordedFuture_ConnectorDefinition.json` | `RecordedFuture_ccf/azuredeploy.json` |
-| CCF poller | `RecordedFuture_ccf/RecordedFuture_PollerConfig.json` | `RecordedFuture_ccf/azuredeploy.json`, via the `RecordedFutureCCFConnections` connection template copied from `Package/mainTemplate.json` |
+| CCF poller | `RecordedFuture_ccf/RecordedFuture_PollerConfig.json` | `RecordedFuture_ccf/azuredeploy.json`, via the `RecordedFutureCCFConnections` content template (see the row below) |
 | CCF data collection rule | `RecordedFuture_ccf/RecordedFuture_DCR.json` | `RecordedFuture_ccf/azuredeploy.json` |
 | `RecordedFuturePlaybookAlerts_V2_CL` table | `RecordedFuture_ccf/table_RecordedFuturePlaybookAlerts_V2_CL.json` | `RecordedFuture_ccf/azuredeploy.json` and `RecordedFuture_LogIngestion/azuredeploy.json` |
+| Tile metadata and the `RecordedFutureCCF` and `RecordedFutureCCFConnections` content templates | `Package/mainTemplate.json` (generated) | `RecordedFuture_ccf/azuredeploy.json` |
+
+Never edit these copies by hand: after rebuilding the package, copy them again from
+`Package/mainTemplate.json` (only `location` and `dependsOn` differ).
 
 Both tiles write to `RecordedFuturePlaybookAlerts_V2_CL`, so its columns and the DCR
 transform must stay identical in all three places.
