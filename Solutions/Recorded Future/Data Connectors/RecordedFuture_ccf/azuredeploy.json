@@ -393,6 +393,20 @@
                                                         }
                                                     },
                                                     {
+                                                        "type": "Textbox",
+                                                        "parameters": {
+                                                            "label": "API base URL",
+                                                            "placeholder": "https://api.recordedfuture.com/gw/azure",
+                                                            "type": "text",
+                                                            "name": "apiBaseUrl",
+                                                            "defaultValue": "https://api.recordedfuture.com/gw/azure",
+                                                            "description": "Should typically not be changed.",
+                                                            "validations": {
+                                                                "required": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
                                                         "type": "Markdown",
                                                         "parameters": {
                                                             "content": "## Data type\n\nChoose the Recorded Future data this connection imports (one data type per connection)."
@@ -1239,7 +1253,7 @@
                                     "ApiKeyName": "X-RFToken"
                                 },
                                 "request": {
-                                    "apiEndpoint": "[[concat(parameters('apiBaseUrl'), '/playbook-alert/export')]",
+                                    "apiEndpoint": "[[concat(if(startsWith(parameters('apiBaseUrl'), 'https://'), parameters('apiBaseUrl'), 'https://api.recordedfuture.com/gw/azure'), '/playbook-alert/export')]",
                                     "httpMethod": "GET",
                                     "queryWindowInMin": 5,
                                     "queryTimeFormat": "yyyy-MM-ddTHH:mm:ssZ",
