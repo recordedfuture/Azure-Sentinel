@@ -295,12 +295,12 @@
                         ],
                         "customs": [
                             {
-                                "name": "Recorded Future API Token",
-                                "description": "A Recorded Future API token with access to the selected data types (e.g. Playbook Alerts)."
+                                "name": "Recorded Future API token",
+                                "description": "An API token with access to Playbook Alerts."
                             },
                             {
-                                "name": "Azure roles",
-                                "description": "**Install** the solution (data collection rule `RecordedFutureCCFDCR` and table `RecordedFuturePlaybookAlerts_V2_CL`): **Contributor**, or **Monitoring Contributor** and **Log Analytics Contributor**, on the workspace's resource group. **Add connection**, then **Connect** (creates a Microsoft Sentinel data connector in the workspace): **Microsoft Sentinel Contributor** on the workspace. No role assignments are created."
+                                "name": "Microsoft Sentinel Contributor",
+                                "description": "Required on the workspace to add a connection."
                             }
                         ]
                     },
@@ -331,7 +331,8 @@
                                             }
                                         ],
                                         "menuItems": [
-                                            "DeleteConnector"
+                                            "DeleteConnector",
+                                            "EditConnector"
                                         ]
                                     }
                                 },
@@ -632,12 +633,12 @@
                                         ],
                                         "customs": [
                                             {
-                                                "name": "Recorded Future API Token",
-                                                "description": "A Recorded Future API token with access to the selected data types (e.g. Playbook Alerts)."
+                                                "name": "Recorded Future API token",
+                                                "description": "An API token with access to Playbook Alerts."
                                             },
                                             {
-                                                "name": "Azure roles",
-                                                "description": "**Install** the solution (data collection rule `RecordedFutureCCFDCR` and table `RecordedFuturePlaybookAlerts_V2_CL`): **Contributor**, or **Monitoring Contributor** and **Log Analytics Contributor**, on the workspace's resource group. **Add connection**, then **Connect** (creates a Microsoft Sentinel data connector in the workspace): **Microsoft Sentinel Contributor** on the workspace. No role assignments are created."
+                                                "name": "Microsoft Sentinel Contributor",
+                                                "description": "Required on the workspace to add a connection."
                                             }
                                         ]
                                     },
@@ -668,7 +669,8 @@
                                                             }
                                                         ],
                                                         "menuItems": [
-                                                            "DeleteConnector"
+                                                            "DeleteConnector",
+                                                            "EditConnector"
                                                         ]
                                                     }
                                                 },
