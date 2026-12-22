@@ -68,6 +68,10 @@
                         "description": "An API token with access to Playbook Alerts."
                     },
                     {
+                        "name": "Azure roles",
+                        "description": "**Install** the solution (data collection rule `RecordedFutureCCFDCR` and table `RecordedFuturePlaybookAlerts_V2_CL`): **Contributor**, or **Monitoring Contributor** and **Log Analytics Contributor**, on the workspace's resource group. **Add connection**, then **Connect** (creates a Microsoft Sentinel data connector in the workspace): **Microsoft Sentinel Contributor** on the workspace. No role assignments are created."
+                    },
+                    {
                         "name": "Microsoft Sentinel Contributor",
                         "description": "Required on the workspace to add a connection."
                     }
