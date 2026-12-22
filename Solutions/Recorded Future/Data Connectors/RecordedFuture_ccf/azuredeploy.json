@@ -2,42 +2,59 @@
     "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
     "contentVersion": "1.0.0.0",
     "metadata": {
-        "_comment": "Keep in sync: the dataConnectorDefinitions, dataCollectionRules and tables resources with RecordedFuture_ConnectorDefinition.json, RecordedFuture_DCR.json and table_RecordedFuturePlaybookAlerts_V2_CL.json (packaged for Content Hub). Three resources are copied from ../../Package/mainTemplate.json and differ only in location (location parameter instead of workspace-location) and dependsOn (the connector definition instead of contentPackages): the RecordedFutureCCF contentTemplates (DataConnector, the tile), the DataConnector-RecordedFutureCCF metadata and the RecordedFutureCCFConnections contentTemplates (ResourcesDataConnector, used by Add connection, which embeds the poller from RecordedFuture_PollerConfig.json). Never edit them by hand: rebuild the package and copy all three (and their variables/parameters) back here. The RecordedFuturePlaybookAlerts_V2_CL stream, transformKql and table schema also with ../RecordedFuture_LogIngestion/azuredeploy.json. The dataCollectionEndpoints resource (recorded-future-dce) is shared with ../RecordedFuture_LogIngestion/azuredeploy.json; keep it identical there apart from location (parameter here, resourceGroup() there); the DCE must be in the workspace's region. See ../README.md.",
-        "description": "Deploys the Recorded Future CCF connector definition, its connection template (used by Add connection), data collection endpoint (recorded-future-dce, created if missing), Playbook Alerts table and DCR, without Content Hub. No connection is created: open the tile and use Add connection afterwards. Deploy into the resource group that contains the workspace."
+        "_comment": "Contains copies of the CCF source files and of package resources. See ../README.md before editing.",
+        "title": "Recorded Future - CCF Connector",
+        "description": "Installs the Recorded Future CCF connector without Content Hub. Afterwards, open the tile and use Add connection.",
+        "lastUpdateTime": "2026-12-22T00:00:00.000Z",
+        "support": {
+            "tier": "Partner"
+        },
+        "author": {
+            "name": "Recorded Future"
+        },
+        "releaseNotes": [
+            {
+                "version": "1.0",
+                "title": "Initial version",
+                "notes": [
+                    "Deploys the Recorded Future (via Codeless Connector Framework) tile, the content templates Add connection uses, the data collection endpoint recorded-future-dce (shared with Log Ingestion), the RecordedFuturePlaybookAlerts_V2_CL table and the RecordedFutureCCFDCR data collection rule."
+                ]
+            }
+        ]
     },
     "parameters": {
         "workspace": {
             "type": "string",
             "metadata": {
-                "description": "Log Analytics workspace name (Sentinel enabled)."
+                "description": "Required. Name of the Log Analytics Workspace with Microsoft Sentinel enabled. Must be in the same resource group as this deployment."
             }
         },
         "location": {
             "type": "string",
             "defaultValue": "[resourceGroup().location]",
             "metadata": {
-                "description": "Workspace location."
+                "description": "Location of the Log Analytics Workspace. Defaults to the resource group location."
             }
         },
         "dataCollectionEndpointName": {
             "type": "string",
             "defaultValue": "recorded-future-dce",
             "metadata": {
-                "description": "Data collection endpoint the DCR uses. Created if missing; shared with the Log Ingestion template (recorded-future-dce)."
+                "description": "Name of the data collection endpoint. Created if missing. Defaults to recorded-future-dce, shared with the Log Ingestion template."
             }
         },
         "subscription": {
             "type": "string",
             "defaultValue": "[last(split(subscription().id, '/'))]",
             "metadata": {
-                "description": "subscription id where Microsoft Sentinel is setup"
+                "description": "Subscription ID of the Log Analytics Workspace. Defaults to the current subscription."
             }
         },
         "resourceGroupName": {
             "type": "string",
             "defaultValue": "[resourceGroup().name]",
             "metadata": {
-                "description": "resource group name where Microsoft Sentinel is setup"
+                "description": "Resource group of the Log Analytics Workspace. Defaults to the current resource group."
             }
         }
     },

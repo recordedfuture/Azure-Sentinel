@@ -36,17 +36,18 @@ Standalone:
 ## Duplication
 
 The tiles exist both as Content Hub sources and inside the standalone templates. If you
-change one copy, update the other. Each file has a `_comment` naming its copies (under
+change one copy, update the others. Each file has a `_comment` pointing here (under
 `metadata` in the `azuredeploy*.json` templates, since ARM rejects unknown root keys).
+Never edit the package copies by hand: rebuild the package and copy them back.
 
 | Content | Content Hub source | Standalone ARM |
 |---|---|---|
 | Log Ingestion tile | `RecordedFuture_LogIngestion/RecordedFuture_ConnectorDefinition.json` | `RecordedFuture_LogIngestion/azuredeploy.json` |
 | Data collection endpoint `recorded-future-dce` | — | `RecordedFuture_LogIngestion/azuredeploy.json` and `RecordedFuture_ccf/azuredeploy.json` |
-| CCF tile | `RecordedFuture_ccf/RecordedFuture_ConnectorDefinition.json` | `RecordedFuture_ccf/azuredeploy.json` |
+| CCF tile | `RecordedFuture_ccf/RecordedFuture_ConnectorDefinition.json` and `Package/mainTemplate.json` | `RecordedFuture_ccf/azuredeploy.json` (twice: top level and inside the `RecordedFutureCCF` content template) |
 | CCF poller | `RecordedFuture_ccf/RecordedFuture_PollerConfig.json` | `RecordedFuture_ccf/azuredeploy.json`, via the `RecordedFutureCCFConnections` content template (see the row below) |
-| CCF data collection rule | `RecordedFuture_ccf/RecordedFuture_DCR.json` | `RecordedFuture_ccf/azuredeploy.json` |
-| `RecordedFuturePlaybookAlerts_V2_CL` table | `RecordedFuture_ccf/table_RecordedFuturePlaybookAlerts_V2_CL.json` | `RecordedFuture_ccf/azuredeploy.json` and `RecordedFuture_LogIngestion/azuredeploy.json` |
+| CCF data collection rule | `RecordedFuture_ccf/RecordedFuture_DCR.json` and `Package/mainTemplate.json` | `RecordedFuture_ccf/azuredeploy.json` (twice: top level and inside the `RecordedFutureCCF` content template) |
+| `RecordedFuturePlaybookAlerts_V2_CL` table | `RecordedFuture_ccf/table_RecordedFuturePlaybookAlerts_V2_CL.json` and `Package/mainTemplate.json` | `RecordedFuture_ccf/azuredeploy.json` (twice: top level and inside the `RecordedFutureCCF` content template); also `RecordedFuture_LogIngestion/azuredeploy.json` |
 | Tile metadata and the `RecordedFutureCCF` and `RecordedFutureCCFConnections` content templates | `Package/mainTemplate.json` (generated) | `RecordedFuture_ccf/azuredeploy.json` |
 
 Both tiles write to `RecordedFuturePlaybookAlerts_V2_CL`, so its columns and the DCR
