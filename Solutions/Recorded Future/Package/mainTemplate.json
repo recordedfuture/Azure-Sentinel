@@ -829,8 +829,7 @@
                               }
                             ],
                             "menuItems": [
-                              "DeleteConnector",
-                              "EditConnector"
+                              "DeleteConnector"
                             ]
                           }
                         },
@@ -1359,8 +1358,7 @@
                       }
                     ],
                     "menuItems": [
-                      "DeleteConnector",
-                      "EditConnector"
+                      "DeleteConnector"
                     ]
                   }
                 },

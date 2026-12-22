@@ -38,7 +38,6 @@ Standalone:
 The tiles exist both as Content Hub sources and inside the standalone templates. If you
 change one copy, update the others. Each file has a `_comment` pointing here (under
 `metadata` in the `azuredeploy*.json` templates, since ARM rejects unknown root keys).
-Never edit the package copies by hand: rebuild the package and copy them back.
 
 | Content | Content Hub source | Standalone ARM |
 |---|---|---|

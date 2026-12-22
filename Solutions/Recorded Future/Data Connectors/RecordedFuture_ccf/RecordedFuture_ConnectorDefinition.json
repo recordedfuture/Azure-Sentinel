@@ -100,8 +100,7 @@
                                     }
                                 ],
                                 "menuItems": [
-                                    "DeleteConnector",
-                                    "EditConnector"
+                                    "DeleteConnector"
                                 ]
                             }
                         },
