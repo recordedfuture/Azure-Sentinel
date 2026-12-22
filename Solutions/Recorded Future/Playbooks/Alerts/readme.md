@@ -31,7 +31,7 @@ Retrieves Alerts and stores them in the **RecordedFutureClassicAlerts_V2_CL** cu
 ## RecordedFuture-Playbook-Alert-Importer
 Type: **Alerting**\
 Included in Recorded Future Intelligence Solution: **Yes**\
-Requires **/recordedfuturev2** API keys as described in the [Connector authorization](#connector-authorization) section. \
+Requires **/recordedfuturev2** API keys as described in the [Connector authorization](../readme.md#connector-authorization) section. \
 Connectors used: ***recordedfuturev2*** see [Connector authorization](../readme.md#connector-authorization) for guidance.
 
 <a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%2520Future%2FPlaybooks%2FAlerts%2FRecordedFuture-Playbook-Alert-Importer%2Fazuredeploy.json" target="_blank">![Deploy to Azure](https://aka.ms/deploytoazurebutton)</a>
