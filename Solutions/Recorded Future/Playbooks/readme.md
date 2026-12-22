@@ -69,8 +69,8 @@ Prerequisite for playbooks that use the Log Ingestion API (see the [migration ca
 
 Deploys a shared Data Collection Endpoint (DCE), Data Collection Rules (DCRs), Log Analytics tables, and connector definition tile. Deploy this into the same resource group as your Log Analytics Workspace **before** deploying `RecordedFuture-Alert-Importer`, `RecordedFuture-Playbook-Alert-Importer`, `RecordedFuture-ThreatMap-Importer`, `RecordedFuture-ThreatMapMalware-Importer`, `RecordedFuture-Sandbox_StorageAccount`, or `RecordedFuture-Sandbox_Outlook_Attachment`.
 
-<a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_LogIngestion%2Fazuredeploy.json" target="_blank">![Deploy to Azure](https://aka.ms/deploytoazurebutton)</a>
-<a href="https://portal.azure.us/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_LogIngestion%2Fazuredeploy.json" target="_blank">![Deploy to Azure Gov](https://aka.ms/deploytoazuregovernbutton)</a>
+<a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Frecordedfuture%2FAzure-Sentinel%2Frfpd-135593-button-test%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_LogIngestion%2Fazuredeploy.json" target="_blank">![Deploy to Azure](https://aka.ms/deploytoazurebutton)</a>
+<a href="https://portal.azure.us/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Frecordedfuture%2FAzure-Sentinel%2Frfpd-135593-button-test%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_LogIngestion%2Fazuredeploy.json" target="_blank">![Deploy to Azure Gov](https://aka.ms/deploytoazuregovernbutton)</a>
 
 ### Connectors
 The Recorded Future solution uses the following connectors:
@@ -148,8 +148,8 @@ How to install:
 4. Click **Connect**. The connector polls every 5 minutes and writes to the corresponding table. Only alerts updated after connecting are imported.
 5. Disable the old Logic App (e.g. `RecordedFuture-Playbook-Alert-Importer`) to avoid duplicate ingestion.
 
-<a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_ccf%2Fazuredeploy.json" target="_blank">![Deploy to Azure](https://aka.ms/deploytoazurebutton)</a>
-<a href="https://portal.azure.us/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2Fmaster%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_ccf%2Fazuredeploy.json" target="_blank">![Deploy to Azure Gov](https://aka.ms/deploytoazuregovernbutton)</a>
+<a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Frecordedfuture%2FAzure-Sentinel%2Frfpd-135593-button-test%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_ccf%2Fazuredeploy.json" target="_blank">![Deploy to Azure](https://aka.ms/deploytoazurebutton)</a>
+<a href="https://portal.azure.us/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Frecordedfuture%2FAzure-Sentinel%2Frfpd-135593-button-test%2FSolutions%2FRecorded%20Future%2FData%20Connectors%2FRecordedFuture_ccf%2Fazuredeploy.json" target="_blank">![Deploy to Azure Gov](https://aka.ms/deploytoazuregovernbutton)</a>
 
 # Playbooks
 Some playbooks are not included in the Content Hub Solution and can be installed from this README. It is stated in the description of each playbook as **'Included in Solution: Yes/No'**. Playbooks not included in the Content Hub installation are provided as previews or examples of how to automate use cases.  
